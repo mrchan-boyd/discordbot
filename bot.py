@@ -1,12 +1,12 @@
 # bot.py
 import os
 import random
-
 import discord
 from discord.ext import commands
+from dotenv import load_dotenv
 
-my_secret = os.environ['TOKEN']
-print(my_secret)
+load_dotenv()
+TOKEN = os.getenv('DISCORD_TOKEN')
 bot = commands.Bot(command_prefix='!', intents=discord.Intents.all())
 
 
@@ -84,4 +84,4 @@ async def joke(ctx):
   await ctx.send(jokeList[r])
   jokeFile.close()
 
-bot.run(my_secret)
+bot.run(TOKEN)
